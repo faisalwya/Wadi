@@ -1,7 +1,7 @@
 /* Shared behaviour for every language page. */
 (function(){
   var keys=['work','services','about','contact'];   // the menu's order; Work opens first
-  var ind=document.getElementById('ind'), next=document.getElementById('next');
+  var next=document.getElementById('next'), langLink=document.querySelector('.top .lang');
   var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var rtl=document.documentElement.dir==='rtl', started=false, current=null;
@@ -26,7 +26,7 @@
       } else v.hidden=true;
     });
     tabs.forEach(function(t){t.setAttribute('aria-pressed', t.dataset.tab===key?'true':'false');});
-    ind.style.transform='translateX('+(keys.indexOf(key)*100*(rtl?-1:1))+'%)';
+    if(langLink) langLink.href=langLink.getAttribute('href').split('#')[0]+'#'+key;   // switching language keeps your place (the cover's own switch does not, so it opens the other cover)
     document.documentElement.dataset.tab=key;               // style.css fits Work to one screen
     next.hidden=(key==='contact'||key==='work');            // Work carries its own closing line, after the names
     if(started) document.dispatchEvent(new CustomEvent('wadi:tab',{detail:key}));  // lets widgets react to tab changes
@@ -39,15 +39,14 @@
   tabs.forEach(function(t){t.addEventListener('click',function(){ go(t.dataset.tab); });});
 
   // ---- Work: a stage. One project is always showing; the names under it pick which (a tap, or the arrow keys).
-  // Nothing opens or closes, so nothing on the page moves. A project's live preview loads the first time it shows,
-  // and a stand-in image's dash range rises again each time.
+  // Nothing opens or closes, so nothing on the page moves.
+  // A stand-in image's dash range rises again each time.
   var pjs=[].slice.call(document.querySelectorAll('.stage .pj')), pns=[].slice.call(document.querySelectorAll('.names .pn'));
   var fitted=window.matchMedia('(min-height:560px)');
   function pick(i,focus){
     if(i<0||i>=pjs.length) return;
     pjs.forEach(function(p,j){ p.classList.toggle('on',j===i); if(j===i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden','true'); });
     pns.forEach(function(b,j){ b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i?'true':'false'); b.tabIndex=j===i?0:-1; });
-    loadEmbed(pjs[i]);
     var plate=pjs[i].querySelector('wadi-plate'); if(plate&&plate.rise&&!plate.raf&&!calm.matches) plate.rise();
     if(focus) pns[i].focus({preventScroll:true});
     if(fitted.matches) pns[i].scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});   // keep the picked name in view in its own list
@@ -80,13 +79,15 @@
     if(i>=0&&i<keys.length) go(keys[i]);
   },{passive:true});
 
-  // the project brief: choices toggle (one or several), and sending opens an email with the brief filled in
+  // the project brief: choices toggle (one or several) and fill the form's hidden fields as they are picked
   document.querySelectorAll('.opts').forEach(function(g){
     g.addEventListener('click',function(e){
       var b=e.target.closest('.opt'); if(!b) return;
       var on=b.getAttribute('aria-pressed')!=='true';
       if(!g.hasAttribute('data-multi')) g.querySelectorAll('.opt').forEach(function(o){o.setAttribute('aria-pressed','false');});
       b.setAttribute('aria-pressed',on?'true':'false');
+      var f=g.closest('form'), field=f&&f.querySelector('input[type="hidden"][name="'+g.dataset.name+'"]');
+      if(field) field.value=[].map.call(g.querySelectorAll('.opt[aria-pressed="true"]'),function(o){return o.textContent;}).join(', ');
     });
   });
   // the note field starts as one line and grows with what is written
@@ -94,16 +95,34 @@
     var fit=function(){ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; };
     t.addEventListener('input',fit);
   });
+  // Sending: the brief goes to Netlify Forms (the studio gets it by email from Netlify) and a thank-you replaces the
+  // form. A way to reply is the one thing asked for. If sending fails (no connection, or the page is not on Netlify),
+  // the visitor's email app opens with the brief filled in, so a brief is never lost.
   document.querySelectorAll('form.brief').forEach(function(f){
+    var reach=f.querySelector('input[name="contact"]'), err=f.querySelector('.err'), send=f.querySelector('.send'), label=send.firstChild.nodeValue;
+    reach.addEventListener('input',function(){ if(reach.value.trim()){ err.hidden=true; reach.removeAttribute('aria-invalid'); } });
+    var asEmail=function(){
+      var ar=document.documentElement.lang==='ar', q=f.querySelectorAll('.q'), v=function(n){ return f.elements[n].value.trim()||'–'; };
+      var lines=[q[0].textContent+' '+v('need'), q[1].textContent+' '+v('when'), q[3].textContent+' '+v('contact'), '', f.elements.note.value.trim()];
+      location.href='mailto:hello@wadi.studio?subject='+encodeURIComponent(ar?'طلب مشروع':'Project brief')+'&body='+encodeURIComponent(lines.join('\n'));
+    };
     f.addEventListener('submit',function(e){
       e.preventDefault();
-      var ar=document.documentElement.lang==='ar', q=f.querySelectorAll('.q');
-      var pick=function(n){ return [].map.call(f.querySelectorAll('.opts[data-name="'+n+'"] .opt[aria-pressed="true"]'),function(o){return o.textContent;}).join(ar?'، ':', ')||'–'; };
-      var lines=[q[0].textContent+' '+pick('need'), q[1].textContent+' '+pick('when'), '', f.querySelector('textarea').value.trim()];
-      f.classList.add('sent');
-      location.href='mailto:hello@wadi.studio?subject='+encodeURIComponent(ar?'طلب مشروع':'Project brief')+'&body='+encodeURIComponent(lines.join('\n'));
+      if(f.classList.contains('busy')) return;
+      if(!reach.value.trim()){ err.hidden=false; reach.setAttribute('aria-invalid','true'); reach.focus(); return; }
+      f.classList.add('busy'); send.firstChild.nodeValue=send.dataset.sending+' ';
+      var done=function(ok){
+        f.classList.remove('busy'); send.firstChild.nodeValue=label;
+        if(!ok){ asEmail(); return; }
+        f.classList.add('sent');
+        [].forEach.call(f.children,function(el){ if(!el.classList.contains('done')&&el.type!=='hidden') el.hidden=true; });
+        var d=f.querySelector('.done'); d.hidden=false; d.tabIndex=-1; d.focus({preventScroll:true});
+      };
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+        .then(function(r){ done(r.ok); },function(){ done(false); });
     });
   });
+
 
   document.querySelectorAll('.view').forEach(function(view){
     // the one-liner under a title is part of the same tap target: a tap on it opens (or closes) the item
@@ -114,21 +133,11 @@
       btn.addEventListener('click',function(){
         var it=btn.closest('.it'), was=it.classList.contains('on');
         clearSel(view);
-        if(!was){it.classList.add('on');btn.setAttribute('aria-expanded','true');view.classList.add('has-sel');loadEmbed(it);
+        if(!was){it.classList.add('on');btn.setAttribute('aria-expanded','true');view.classList.add('has-sel');
           setTimeout(function(){it.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});},calm.matches?0:420);}
       });
     });
   });
-
-  function loadEmbed(it){
-    var v=it.querySelector('.vis[data-embed]');
-    if(!v||v.querySelector('iframe')) return;
-    var f=document.createElement('iframe');
-    f.src=v.dataset.embed; f.title=''; f.setAttribute('aria-hidden','true'); f.tabIndex=-1;
-    f.setAttribute('loading','lazy'); f.setAttribute('sandbox','allow-scripts allow-same-origin');
-    f.addEventListener('load',function(){f.classList.add('ready');});
-    v.appendChild(f);
-  }
 
   // ---- Cover: a full screen composed as one scene (the name above, the range large near the bottom, the sun and
   // birds in the sky between). It opens on the first

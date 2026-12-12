@@ -69,7 +69,7 @@ L = {
       body('A one-page site for a specialty café: the menu, opening hours and pickup orders over WhatsApp. Most visitors arrive from Google Maps, so it opens in under a second.'),
       ('meta', [('Role', 'Design, build'), ('Built with', 'Static site')])]),
     ('Sprout Siege', 'Game · 2026',
-     ['        <a class="vis" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener" aria-label="Play Sprout Siege" data-embed="https://sprout-siege.netlify.app" style="background:var(--w1)"></a>',
+     ['        <a class="vis" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener" aria-label="Play Sprout Siege" style="background:var(--w1)"><img src="/img/sprout-siege.jpg" alt="" loading="lazy" decoding="async" width="1200" height="660"></a>',
       body('Pixel-art tower defense, playable in the browser.'),
       ('meta', [('Role', 'Game design, code'), ('Built with', 'JavaScript')]),
       go('https://sprout-siege.netlify.app', 'Play the game')]),
@@ -82,7 +82,7 @@ L = {
       body('A seasonal campaign for a local bakery: light one lantern each night, and the last one opens a gift. Made to be shared between friends.'),
       ('meta', [('Role', 'Concept, build'), ('Built with', 'Canvas, JavaScript')])]),
     ('Sun-Path Study', '3D / Spatial · 2026',
-     ['        <a class="vis" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener" aria-label="Open Sun-Path Study" data-embed="https://backyard-sun.netlify.app/" style="background:var(--w3)"></a>',
+     ['        <a class="vis" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener" aria-label="Open Sun-Path Study" style="background:var(--w3)"><img src="/img/sun-path.jpg" alt="" loading="lazy" decoding="async" width="860" height="560" style="object-position:center"></a>',
       body('Sun and shade across a backyard through the year.'),
       ('meta', [('Role', 'Design, code'), ('Built with', 'Three.js')]),
       go('https://backyard-sun.netlify.app/', 'Open the study')]),
@@ -133,7 +133,9 @@ L = {
              needs=['Website', 'Tool or automation', 'Interactive', 'Not sure yet'],
              when='When would you like to start?', whens=['This month', 'In 1 to 3 months', 'Just exploring'],
              about='A line about your project', ph='We run a café in Jeddah and want…', send='Send the brief',
-             note='Opens your email app with the brief filled in.'),
+             reach='How can we reach you?', reach_ph='Email or phone number', reach_need='Add an email or phone number so we can reply.',
+             sending='Sending…', note='We reply within one working day.',
+             done_t='Thank you', done='Your brief is with us. We reply within one working day.'),
   contact=[('mailto:hello@wadi.studio', 'Email', 'hello@wadi.studio', 'arrow'),
            ('#contact', 'WhatsApp', '+966 5X XXX XXXX', 'arrow'),
            ('mailto:hello@wadi.studio?subject=Book%20a%20call', 'Book a call', 'Email us a time that suits you', 'arrow'),
@@ -154,7 +156,7 @@ L = {
       body('موقع من صفحة واحدة لمقهى مختص: القائمة وأوقات العمل وطلبات الاستلام عبر واتساب. معظم الزوار يصلون من خرائط جوجل، لذلك يفتح في أقل من ثانية.'),
       ('meta', [('دورنا', 'تصميم وبرمجة'), ('التقنية', 'موقع ثابت')])]),
     ('سبراوت سيج', 'لعبة · 2026',
-     ['        <a class="vis" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener" aria-label="العب سبراوت سيج" data-embed="https://sprout-siege.netlify.app" style="background:var(--w1)"></a>',
+     ['        <a class="vis" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener" aria-label="العب سبراوت سيج" style="background:var(--w1)"><img src="/img/sprout-siege.jpg" alt="" loading="lazy" decoding="async" width="1200" height="660"></a>',
       body('لعبة دفاع عن الأبراج بأسلوب البكسل، تُلعب مباشرة في المتصفح.'),
       ('meta', [('دورنا', 'تصميم اللعبة وبرمجتها'), ('التقنية', 'جافاسكربت')]),
       go('https://sprout-siege.netlify.app', 'العب الآن')]),
@@ -167,7 +169,7 @@ L = {
       body('حملة موسمية لمخبز محلي: أضئ فانوسًا كل ليلة، والفانوس الأخير يكشف عن هدية. صُممت لتُشارك بين الأصدقاء.'),
       ('meta', [('دورنا', 'الفكرة والبرمجة'), ('التقنية', 'كانفاس، جافاسكربت')])]),
     ('دراسة مسار الشمس', 'ثلاثي الأبعاد · 2026',
-     ['        <a class="vis" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener" aria-label="افتح دراسة مسار الشمس" data-embed="https://backyard-sun.netlify.app/" style="background:var(--w3)"></a>',
+     ['        <a class="vis" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener" aria-label="افتح دراسة مسار الشمس" style="background:var(--w3)"><img src="/img/sun-path.jpg" alt="" loading="lazy" decoding="async" width="860" height="560" style="object-position:center"></a>',
       body('الشمس والظل في فناء منزل على مدار العام.'),
       ('meta', [('دورنا', 'تصميم وبرمجة'), ('التقنية', 'Three.js')]),
       go('https://backyard-sun.netlify.app/', 'افتح الدراسة')]),
@@ -218,7 +220,9 @@ L = {
              needs=['موقع إلكتروني', 'أداة أو أتمتة', 'تجربة تفاعلية', 'لست متأكدًا بعد'],
              when='متى تودّ أن تبدأ؟', whens=['هذا الشهر', 'خلال شهر إلى ثلاثة', 'أستكشف فقط'],
              about='سطر عن مشروعك', ph='لدينا مقهى في جدة ونريد…', send='أرسل الطلب',
-             note='يفتح تطبيق البريد مع تفاصيل طلبك.'),
+             reach='كيف نتواصل معك؟', reach_ph='بريدك الإلكتروني أو رقم جوالك', reach_need='أضف بريدًا إلكترونيًا أو رقم جوال لنتمكن من الرد.',
+             sending='جارٍ الإرسال…', note='نرد خلال يوم عمل واحد.',
+             done_t='شكرًا لك', done='وصلنا طلبك، وسنرد عليك خلال يوم عمل واحد.'),
   contact=[('mailto:hello@wadi.studio', 'البريد الإلكتروني', 'hello@wadi.studio', 'arrow'),
            ('#contact', 'واتساب', '+966 5X XXX XXXX', 'arrow'),
            ('mailto:hello@wadi.studio?subject=%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9', 'احجز مكالمة', 'أرسل لنا الوقت الذي يناسبك', 'arrow'),
@@ -250,13 +254,23 @@ def build(d, lang):
     services += '\n' + group(d['questions_label']) + '\n' + '\n'.join(item(q, None, body(a), 'it qa') for q, s, a in d['questions'])
     about = '\n'.join(page(t, p, i == 0) for i, (t, s, p) in enumerate(d['about']))
     b = d['brief']
-    form = (f'        <form class="brief" novalidate>\n'
+    # a real form, received by Netlify Forms (Netlify finds it in the page when the site is published, so every field
+    # it should keep is written here; the choices fill the hidden fields as they are picked, app.js). If sending fails,
+    # app.js falls back to opening an email with the brief filled in.
+    form = (f'        <form class="brief" name="brief" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>\n'
+            f'          <input type="hidden" name="form-name" value="brief"><input type="hidden" name="lang" value="{lang}">\n'
+            f'          <input type="hidden" name="need"><input type="hidden" name="when">\n'
+            f'          <p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>\n'
             f'          <p class="q">{b["need"]}</p>\n{opts("need", b["needs"], True)}\n'
             f'          <p class="q">{b["when"]}</p>\n{opts("when", b["whens"], False)}\n'
             f'          <label class="q" for="brief-note-{lang}">{b["about"]}</label>\n'
-            f'          <textarea id="brief-note-{lang}" rows="1" placeholder="{b["ph"]}"></textarea>\n'
-            f'          <button class="go send" type="submit">{b["send"]} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>\n'
+            f'          <textarea id="brief-note-{lang}" name="note" rows="1" placeholder="{b["ph"]}"></textarea>\n'
+            f'          <label class="q" for="brief-reach-{lang}">{b["reach"]}</label>\n'
+            f'          <input class="line" id="brief-reach-{lang}" name="contact" type="text" autocomplete="email" placeholder="{b["reach_ph"]}" dir="auto" aria-describedby="brief-err-{lang}">\n'
+            f'          <p class="err" id="brief-err-{lang}" role="alert" hidden>{b["reach_need"]}</p>\n'
+            f'          <button class="go send" type="submit" data-sending="{b['sending']}">{b["send"]} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>\n'
             f'          <p class="note">{b["note"]}</p>\n'
+            f'          <div class="done" role="status" hidden><p class="done-t">{b["done_t"]}</p><p class="done-b">{b["done"]}</p></div>\n'
             f'        </form>')
     # the brief is the first thing on Contact, already open
     contact = f'    <div class="pg brief-pg"><h2 class="h">{b["title"]}</h2><p class="sub">{b["sub"]}</p>\n{form}\n    </div>\n'

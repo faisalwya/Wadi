@@ -109,7 +109,7 @@
       </article>
       <article class="pj" id="pj-2" role="tabpanel" aria-labelledby="pn-2" aria-hidden="true">
         <h2 class="pj-t">Sprout Siege</h2><p class="sub">Game · 2026</p>
-        <a class="vis" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener" aria-label="Play Sprout Siege" data-embed="https://sprout-siege.netlify.app" style="background:var(--w1)"></a>
+        <a class="vis" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener" aria-label="Play Sprout Siege" style="background:var(--w1)"><img src="/img/sprout-siege.jpg" alt="" loading="lazy" decoding="async" width="1200" height="660"></a>
         <p class="body">Pixel-art tower defense, playable in the browser.</p>
         <div class="pj-foot"><span class="facts">Game design, code · JavaScript</span><a class="go" href="https://sprout-siege.netlify.app" target="_blank" rel="noopener">Play the game <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10L10 4M5 4h5v5"/></svg></a></div>
       </article>
@@ -127,7 +127,7 @@
       </article>
       <article class="pj" id="pj-5" role="tabpanel" aria-labelledby="pn-5" aria-hidden="true">
         <h2 class="pj-t">Sun-Path Study</h2><p class="sub">3D / Spatial · 2026</p>
-        <a class="vis" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener" aria-label="Open Sun-Path Study" data-embed="https://backyard-sun.netlify.app/" style="background:var(--w3)"></a>
+        <a class="vis" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener" aria-label="Open Sun-Path Study" style="background:var(--w3)"><img src="/img/sun-path.jpg" alt="" loading="lazy" decoding="async" width="860" height="560" style="object-position:center"></a>
         <p class="body">Sun and shade across a backyard through the year.</p>
         <div class="pj-foot"><span class="facts">Design, code · Three.js</span><a class="go" href="https://backyard-sun.netlify.app/" target="_blank" rel="noopener">Open the study <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10L10 4M5 4h5v5"/></svg></a></div>
       </article>
@@ -168,15 +168,22 @@
 
   <section class="view" id="v-contact" aria-label="Get in touch" hidden>
     <div class="pg brief-pg"><h2 class="h">Start a project</h2><p class="sub">A few taps, then send</p>
-        <form class="brief" novalidate>
+        <form class="brief" name="brief" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="brief"><input type="hidden" name="lang" value="en">
+          <input type="hidden" name="need"><input type="hidden" name="when">
+          <p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <p class="q">What do you need?</p>
           <div class="opts" role="group" data-name="need" data-multi><button type="button" class="opt" aria-pressed="false">Website</button><button type="button" class="opt" aria-pressed="false">Tool or automation</button><button type="button" class="opt" aria-pressed="false">Interactive</button><button type="button" class="opt" aria-pressed="false">Not sure yet</button></div>
           <p class="q">When would you like to start?</p>
           <div class="opts" role="group" data-name="when"><button type="button" class="opt" aria-pressed="false">This month</button><button type="button" class="opt" aria-pressed="false">In 1 to 3 months</button><button type="button" class="opt" aria-pressed="false">Just exploring</button></div>
           <label class="q" for="brief-note-en">A line about your project</label>
-          <textarea id="brief-note-en" rows="1" placeholder="We run a café in Jeddah and want…"></textarea>
-          <button class="go send" type="submit">Send the brief <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-          <p class="note">Opens your email app with the brief filled in.</p>
+          <textarea id="brief-note-en" name="note" rows="1" placeholder="We run a café in Jeddah and want…"></textarea>
+          <label class="q" for="brief-reach-en">How can we reach you?</label>
+          <input class="line" id="brief-reach-en" name="contact" type="text" autocomplete="email" placeholder="Email or phone number" dir="auto" aria-describedby="brief-err-en">
+          <p class="err" id="brief-err-en" role="alert" hidden>Add an email or phone number so we can reply.</p>
+          <button class="go send" type="submit" data-sending="Sending…">Send the brief <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <p class="note">We reply within one working day.</p>
+          <div class="done" role="status" hidden><p class="done-t">Thank you</p><p class="done-b">Your brief is with us. We reply within one working day.</p></div>
         </form>
     </div>
     <a class="ch it" href="mailto:hello@wadi.studio"><span><span class="nm">Email</span><span class="hd">hello@wadi.studio</span></span>
@@ -196,7 +203,6 @@
 
 <nav aria-label="Sections">
   <div class="bar">
-    <span class="ind" id="ind" aria-hidden="true"></span>
     <button class="tab" type="button" data-tab="work" aria-pressed="true">Work</button>
     <button class="tab" type="button" data-tab="services" aria-pressed="false">Services</button>
     <button class="tab" type="button" data-tab="about" aria-pressed="false">About</button>
